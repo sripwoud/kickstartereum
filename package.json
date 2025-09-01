@@ -1,23 +1,6 @@
 {
   "name": "kickstartereum",
-  "version": "1.0.0",
-  "description": "Kickstarter on Ethereum",
   "main": "index.js",
-  "scripts": {
-    "test": "mocha",
-    "dev": "next",
-    "build": "next build",
-    "start": "next start -p $PORT",
-    "compile": "cd ethereum && node compile",
-    "deploy": "cd ethereum && node deploy"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sripwoud/kickstartereum.git"
-  },
-  "author": "sripwoud",
-  "license": "AGPL-3.0",
-  "homepage": "https://github.com/sripwoud/kickstartereum#readme",
   "dependencies": {
     "dotenv": "^16.0.3",
     "next": "^13.0.4",
@@ -32,7 +15,6 @@
     "@truffle/hdwallet-provider": "^2.1.1",
     "fs-extra": "^10.1.0",
     "mocha": "^10.1.0",
-    "prettier": "^2.7.1",
     "solc": "^0.5.1"
   }
 }

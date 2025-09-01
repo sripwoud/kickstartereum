@@ -1,11 +1,10 @@
-import React, { Component } from 'react'
-import instance from '../ethereum/factory'
+import { Component } from 'react'
 import { Button, Card } from 'semantic-ui-react'
-
 import Layout from '../components/Layout'
+import instance from '../ethereum/factory'
 import { Link } from '../routes'
 
-class CampaignIndex extends Component {
+export class CampaignIndex extends Component {
   static async getInitialProps() {
     const campaignsCount = await instance.methods.getCampaignsCount().call()
     const campaigns = await Promise.all(
@@ -32,11 +31,9 @@ class CampaignIndex extends Component {
         fluid: true,
       }
     })
-    return items.length ? (
-      <Card.Group items={items} />
-    ) : (
-      <div style={{ height: '100px' }}></div>
-    )
+    return items.length
+      ? <Card.Group items={items} />
+      : <div style={{ height: '100px' }}></div>
   }
 
   render() {
@@ -60,5 +57,3 @@ class CampaignIndex extends Component {
     )
   }
 }
-
-export default CampaignIndex

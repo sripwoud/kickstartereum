@@ -1,4 +1,5 @@
 import Web3 from 'web3'
+
 // require('dotenv').config()
 
 let web3
@@ -18,4 +19,4 @@ if (typeof window !== 'undefined' && typeof window.ethereum !== 'undefined') {
   // console.log(provider)
 }
 
-export default web3
+export { web3 }

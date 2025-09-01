@@ -1,8 +1,8 @@
 import React, { Component } from 'react'
 import { Button, Card, Grid } from 'semantic-ui-react'
 
-import Layout from '../../components/Layout'
 import ContributeForm from '../../components/ContributeForm'
+import Layout from '../../components/Layout'
 import Campaign from '../../ethereum/campaign'
 import { Link } from '../../routes'
 
@@ -33,8 +33,7 @@ class CampaignShow extends Component {
   }
 
   renderCards() {
-    const { minimumContribution, balance, requestCount, backersCount, funder } =
-      this.props
+    const { minimumContribution, balance, requestCount, backersCount, funder } = this.props
     const items = [
       {
         header: funder,

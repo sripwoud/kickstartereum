@@ -1,15 +1,15 @@
-import React, { Component } from 'react'
-import { Form, Input, Message, Button } from 'semantic-ui-react'
+import { Component } from 'react'
+import { Button, Form, Input, Message } from 'semantic-ui-react'
 
-import Campaign from '../ethereum/campaign'
-import web3 from '../ethereum/web3'
-import { Router} from '../routes'
+import { Campaign } from '../ethereum/campaign'
+import { web3 } from '../ethereum/web3'
+import { Router } from '../routes'
 
-class ContributeForm extends Component {
+export class ContributeForm extends Component {
   state = {
     value: '',
     errorMessage: '',
-    loading: false
+    loading: false,
   }
 
   onSubmit = async (event) => {
@@ -17,13 +17,13 @@ class ContributeForm extends Component {
     const campaign = Campaign(this.props.address)
     const accounts = await web3.eth.getAccounts()
     this.setState({ loading: true, errorMessage: '' })
-    
+
     try {
       await campaign.methods.contribute().send({
         from: accounts[0],
-        value: web3.utils.toWei(`${this.state.value}`, 'ether')
+        value: web3.utils.toWei(`${this.state.value}`, 'ether'),
       })
-      
+
       // refresh page
       Router.replaceRoute(`/campaigns/${this.props.address}`)
     } catch (error) {
@@ -32,7 +32,7 @@ class ContributeForm extends Component {
     this.setState({ loading: false, value: '' })
   }
 
-  render () {
+  render() {
     return (
       <Form error={!!this.state.errorMessage} onSubmit={this.onSubmit}>
         <Form.Field>
@@ -41,14 +41,14 @@ class ContributeForm extends Component {
             label='ether'
             labelPosition='right'
             value={this.state.value}
-            onChange={(event) => this.setState({value: event.target.value})}
+            onChange={(event) => this.setState({ value: event.target.value })}
           />
         </Form.Field>
         <Message error header='Oops' content={this.state.errorMessage} />
-        <Button primary loading={this.state.loading}>Contribute!</Button>
+        <Button primary loading={this.state.loading}>
+          Contribute!
+        </Button>
       </Form>
     )
   }
 }
-
-export default ContributeForm

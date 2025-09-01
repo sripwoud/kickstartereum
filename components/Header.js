@@ -1,4 +1,3 @@
-import React from 'react'
 import { Divider, Menu, Segment } from 'semantic-ui-react'
 
 import { Link } from '../routes' // doesn't add HTML anchor tag, just wraps children with a click event handler
@@ -21,7 +20,7 @@ export default () => {
       </Menu>
       <Divider horizontal>
         <Segment basic textAlign='center'>
-          <a href='https://metamask.io/' target='_blank'>
+          <a href='https://metamask.io/' target='_blank' rel='noopener'>
             🦊 Metamask 🦊
           </a>
           <br />
@@ -30,6 +29,7 @@ export default () => {
           <a
             href='https://goerli.etherscan.io/address/0x4308bfd6c6Cd829B6D342C90b43bEF46700Cec8D'
             target='_blank'
+            rel='noopener'
           >
             (Goerli network)
           </a>

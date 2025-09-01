@@ -1,0 +1,44 @@
+[tasks.build]
+alias = "b"
+description = "Build the project"
+run = "bun run next build"
+
+[tasks.compile]
+alias = "deplou"
+description = "Deploy contracts"
+dir = "ethereum/scripts"
+run = "bun compile"
+
+[tasks.deploy]
+alias = "deploy"
+description = "Deploy contracts"
+dir = "ethereum/scripts"
+run = "bun deploy"
+
+[tasks.dev]
+alias = "d"
+description = "Run the project in dev mode"
+run = "bun run next"
+
+[tasks.fix]
+alias = "f"
+description = "Fix linting issues"
+run = "biome check --fix --no-errors-on-unmatched"
+
+[tasks.start]
+alias = "s"
+description = "Start the project"
+run = "bun run next start"
+
+[tasks.test]
+alias = "t"
+description = "Run the project tests"
+run = "bun run mocha"
+
+[tools]
+bun = "latest"
+"cargo:convco" = "latest"
+dprint = "latest"
+hk = "latest"
+"npm:@biomejs/biome" = "latest"
+pkl = "latest"
